@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tokenomics — $NOVA Token Distribution & Utility</title>
+<meta name="description" content="Full breakdown of $NOVA token supply, distribution, vesting schedule, utility and deflationary mechanics.">
+<link rel="icon" type="image/png" href="assets/images/logo/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/themes.css">
+<link rel="stylesheet" href="assets/css/darkmode.css">
+<link rel="stylesheet" href="assets/css/animations.css">
+<link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+<header class="navbar">
+  <div class="container">
+    <a href="index.html" class="brand">
+      <img src="assets/images/logo/logo.svg" alt="NOVA Protocol logo">
+      NOVA
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="tokenomics.html" class="active">Tokenomics</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="ecosystem.html">Ecosystem</a>
+      <div class="dropdown">
+        <a href="#" aria-haspopup="true">Resources</a>
+        <div class="dropdown-menu">
+          <a href="whitepaper.html">Whitepaper</a>
+          <a href="team.html">Team</a>
+          <a href="faq.html">FAQ</a>
+          <a href="blog.html">Blog</a>
+          <a href="documentation/installation.html">Documentation</a>
+        </div>
+      </div>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn theme-toggle" data-theme-toggle aria-label="Toggle dark / light mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <a href="contact.html" class="btn btn-primary btn-sm">Launch App</a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-drawer">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="tokenomics.html" class="active">Tokenomics</a>
+    <a href="roadmap.html">Roadmap</a>
+    <a href="ecosystem.html">Ecosystem</a>
+    <a href="whitepaper.html">Whitepaper</a>
+    <a href="team.html">Team</a>
+    <a href="faq.html">FAQ</a>
+    <a href="blog.html">Blog</a>
+    <a href="contact.html">Contact</a>
+    <div class="hero-cta">
+      <a href="contact.html" class="btn btn-primary btn-block">Launch App</a>
+    </div>
+  </div>
+</header>
+
+<section class="page-header">
+  <div class="node-field"></div>
+  <div class="container">
+    <div class="eyebrow" style="justify-content:center;">Tokenomics</div>
+    <h1>$NOVA — fixed supply,<br>real utility</h1>
+    <p class="lead" style="max-width:540px;margin-inline:auto;">250 million tokens, minted once. No inflation, no hidden unlocks — every allocation is on-chain and verifiable.</p>
+    <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Tokenomics</span></div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="container">
+    <div class="token-overview" data-reveal-group>
+      <div class="card" data-reveal style="--i:0"><div class="label">Token Name</div><div class="value">NOVA</div></div>
+      <div class="card" data-reveal style="--i:1"><div class="label">Symbol</div><div class="value">$NOVA</div></div>
+      <div class="card" data-reveal style="--i:2"><div class="label">Total Supply</div><div class="value">250,000,000</div></div>
+      <div class="card" data-reveal style="--i:3"><div class="label">Network</div><div class="value">Multi-chain</div></div>
+    </div>
+    <div class="card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+      <div>
+        <div style="font-size:.8rem;color:var(--text-mist-dim);text-transform:uppercase;letter-spacing:.07em;">Contract Address</div>
+        <div class="mono" style="margin-top:.3rem;">0x7a3F0000000000000000000000000000b29C1d</div>
+      </div>
+      <button class="btn btn-secondary btn-sm" data-copy="0x7a3F0000000000000000000000000000b29C1d">Copy address</button>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--bg-elevated);border-block:1px solid var(--border);">
+  <div class="container">
+    <div class="section-head center"><div class="eyebrow">Distribution</div><h2>Where every NOVA token goes</h2></div>
+    <div class="chart-panel">
+      <div class="chart-canvas-wrap" data-reveal="scale">
+        <canvas data-donut-chart
+          data-labels='["Public Sale","Ecosystem &amp; Rewards","Team &amp; Advisors","Treasury","Liquidity"]'
+          data-values='[30,28,15,17,10]'
+          data-colors='["#6C5CE7","#00E5C7","#FFB84D","#FF5C7A","#2E6BFF"]'
+          data-legend-target="#tok-legend"
+          width="340" height="340" style="width:340px;height:340px;"></canvas>
+        <div class="chart-center"><div class="num">250M</div><div class="lbl">Total Supply</div></div>
+      </div>
+      <div data-reveal="right">
+        <div class="legend-list" id="tok-legend"></div>
+      </div>
+    </div>
+
+    <table class="data-table" style="margin-top:var(--sp-5);">
+      <thead><tr><th>Allocation</th><th>% Supply</th><th>Tokens</th><th>Lock-up</th></tr></thead>
+      <tbody>
+        <tr><td>Public Sale</td><td>30%</td><td>75,000,000</td><td>Fully circulating at TGE</td></tr>
+        <tr><td>Ecosystem &amp; Rewards</td><td>28%</td><td>70,000,000</td><td>Linear release over 48 months</td></tr>
+        <tr><td>Team &amp; Advisors</td><td>15%</td><td>37,500,000</td><td>12-month cliff, 36-month vest</td></tr>
+        <tr><td>Treasury</td><td>17%</td><td>42,500,000</td><td>Controlled by DAO governance</td></tr>
+        <tr><td>Liquidity</td><td>10%</td><td>25,000,000</td><td>Locked in protocol-owned pools</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head center"><div class="eyebrow">Utility</div><h2>What $NOVA is actually used for</h2></div>
+    <div class="grid grid-4" data-reveal-group>
+      <div class="card feature-card" data-reveal style="--i:0">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+        <h3>Governance</h3>
+        <p>1 NOVA = 1 vote on protocol upgrades, fee parameters and treasury spend.</p>
+      </div>
+      <div class="card feature-card" data-reveal style="--i:1">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Fee discounts</h3>
+        <p>Stake NOVA to cut routing fees by up to 40% across every supported chain.</p>
+      </div>
+      <div class="card feature-card" data-reveal style="--i:2">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg></div>
+        <h3>Staking rewards</h3>
+        <p>Earn a share of protocol revenue by locking NOVA in staking vaults.</p>
+      </div>
+      <div class="card feature-card" data-reveal style="--i:3">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <h3>Collateral</h3>
+        <p>Use NOVA as collateral across integrated lending markets in the ecosystem.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--bg-elevated);border-block:1px solid var(--border);">
+  <div class="container grid grid-2" style="align-items:center;gap:var(--sp-6);">
+    <div data-reveal="left">
+      <div class="eyebrow">Vesting tracker</div>
+      <h2>Team allocation — 36-month linear vest</h2>
+      <p style="margin-top:1rem;">37,500,000 NOVA reserved for the team unlocks after a 12-month cliff and vests linearly each month thereafter — fully on-chain and trackable.</p>
+      <table class="data-table" style="margin-top:1.5rem;">
+        <thead><tr><th>Bucket</th><th>Tokens</th><th>Cliff</th><th>Vest</th></tr></thead>
+        <tbody>
+          <tr><td>Core team</td><td>27,500,000</td><td>12 mo.</td><td>36 mo.</td></tr>
+          <tr><td>Advisors</td><td>10,000,000</td><td>6 mo.</td><td>24 mo.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="display:flex;justify-content:center;" data-reveal="right">
+      <svg width="220" height="220" viewBox="0 0 220 220" data-ring data-percent="42">
+        <circle class="ring-track" cx="110" cy="110" r="90" fill="none" stroke="var(--border)" stroke-width="16"/>
+        <circle class="ring-fill"  cx="110" cy="110" r="90" fill="none" stroke="var(--c-secondary)" stroke-width="16" stroke-linecap="round" transform="rotate(-90 110 110)"/>
+        <text x="110" y="105" text-anchor="middle" class="mono" font-size="30" fill="var(--text)" font-weight="700">42%</text>
+        <text x="110" y="130" text-anchor="middle" font-size="13" fill="var(--text-mist)">of team tokens vested</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head center"><div class="eyebrow">Deflationary mechanics</div><h2>Supply only goes one direction: down</h2></div>
+    <div class="grid grid-3" data-reveal-group>
+      <div class="card" data-reveal style="--i:0">
+        <h3>0.3% burn per swap</h3>
+        <p>A fraction of every swap routed through NOVA is permanently destroyed at a verifiable burn address.</p>
+      </div>
+      <div class="card" data-reveal style="--i:1">
+        <h3>Quarterly buybacks</h3>
+        <p>10% of protocol revenue funds open-market NOVA buybacks, each reported and verified on-chain.</p>
+      </div>
+      <div class="card" data-reveal style="--i:2">
+        <h3>No re-mint function</h3>
+        <p>The mint function was renounced at genesis — 250M will always be the hard ceiling.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="container">
+    <div class="cta-banner" data-reveal="scale">
+      <div class="node-field"></div>
+      <div style="position:relative;z-index:1;">
+        <h2>Want the full technical breakdown?</h2>
+        <p>The whitepaper covers token mechanics, vesting math and governance parameters in detail.</p>
+        <div class="hero-cta"><a href="whitepaper.html" class="btn btn-primary btn-lg">Read Whitepaper</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a href="index.html" class="brand">
+          <img src="assets/images/logo/logo.svg" alt="NOVA Protocol logo">
+          NOVA
+        </a>
+        <p>Decentralized infrastructure for trading, staking and building across six chains — non-custodial, audited, community-owned.</p>
+        <div class="footer-socials">
+          <a href="#" class="icon-btn" aria-label="X / Twitter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l16 16M20 4 4 20"/></svg></a>
+          <a href="#" class="icon-btn" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></a>
+          <a href="#" class="icon-btn" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="3"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/></svg></a>
+          <a href="#" class="icon-btn" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-4 1.5-4-2-6-2m12 4v-3.5c0-1 .1-1.4-.5-2 2-.2 4-1 4-4.5a3.5 3.5 0 0 0-1-2.5 3.3 3.3 0 0 0-.1-2.5s-.9-.3-3 1a10 10 0 0 0-5 0c-2-1.3-3-1-3-1a3.3 3.3 0 0 0-.1 2.5A3.5 3.5 0 0 0 5 9.5c0 3.5 2 4.3 4 4.5-.6.6-.6 1.2-.5 2V19"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Company</h4><ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Resources</h4><ul>
+        <li><a href="whitepaper.html">Whitepaper</a></li>
+        <li><a href="tokenomics.html">Tokenomics</a></li>
+        <li><a href="roadmap.html">Roadmap</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="documentation/installation.html">Documentation</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Stay updated</h4>
+        <p style="font-size:.85rem;color:var(--text-mist);">Protocol notes, governance digests, no spam.</p>
+        <form class="footer-newsletter" data-newsletter-form>
+          <input type="email" placeholder="you@email.com" required aria-label="Email address">
+          <button type="submit" class="btn btn-primary btn-sm">Join</button>
+        </form>
+        <p data-newsletter-note style="font-size:.78rem;margin-top:.5rem;min-height:1em;"></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 NOVA Protocol. All rights reserved.</span>
+      <div class="legal-links"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Risk Disclosure</a></div>
+    </div>
+  </div>
+</footer>
+<button class="back-to-top" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script src="assets/js/main.js"></script>
+<script src="assets/js/charts.js"></script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whitepaper — NOVA Protocol Technical Documentation</title>
+<meta name="description" content="Deep-dive into the NOVA Protocol architecture, cross-chain relay design, tokenomics math and governance model.">
+<link rel="icon" type="image/png" href="assets/images/logo/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/themes.css">
+<link rel="stylesheet" href="assets/css/darkmode.css">
+<link rel="stylesheet" href="assets/css/animations.css">
+<link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+<header class="navbar">
+  <div class="container">
+    <a href="index.html" class="brand">
+      <img src="assets/images/logo/logo.svg" alt="NOVA Protocol logo">
+      NOVA
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="tokenomics.html">Tokenomics</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="ecosystem.html">Ecosystem</a>
+      <div class="dropdown">
+        <a href="#" aria-haspopup="true">Resources</a>
+        <div class="dropdown-menu">
+          <a href="whitepaper.html">Whitepaper</a>
+          <a href="team.html">Team</a>
+          <a href="faq.html">FAQ</a>
+          <a href="blog.html">Blog</a>
+          <a href="documentation/installation.html">Documentation</a>
+        </div>
+      </div>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn theme-toggle" data-theme-toggle aria-label="Toggle dark / light mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <a href="contact.html" class="btn btn-primary btn-sm">Launch App</a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-drawer">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="tokenomics.html">Tokenomics</a>
+    <a href="roadmap.html">Roadmap</a>
+    <a href="ecosystem.html">Ecosystem</a>
+    <a href="whitepaper.html">Whitepaper</a>
+    <a href="team.html">Team</a>
+    <a href="faq.html">FAQ</a>
+    <a href="blog.html">Blog</a>
+    <a href="contact.html">Contact</a>
+    <div class="hero-cta">
+      <a href="contact.html" class="btn btn-primary btn-block">Launch App</a>
+    </div>
+  </div>
+</header>
+
+<section class="page-header">
+  <div class="node-field"></div>
+  <div class="container">
+    <div class="eyebrow" style="justify-content:center;">Whitepaper</div>
+    <h1>Protocol documentation,<br>not a sales deck</h1>
+    <p class="lead" style="max-width:540px;margin-inline:auto;">Everything you need to understand, verify and build on NOVA — from the relay network design to the governance math.</p>
+    <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Whitepaper</span></div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="container grid grid-2" style="align-items:flex-start;gap:var(--sp-6);">
+
+    <!-- table of contents sidebar -->
+    <aside style="position:sticky;top:90px;" data-reveal="left">
+      <div class="card" style="padding:var(--sp-4);">
+        <h4 style="margin-bottom:var(--sp-3);color:var(--text-mist-dim);font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;">Contents</h4>
+        <nav style="display:flex;flex-direction:column;gap:.4rem;">
+          <a href="#abstract" style="font-size:.9rem;padding:.45rem .7rem;border-radius:var(--radius-sm);color:var(--text-mist);">1. Abstract</a>
+          <a href="#problem" style="font-size:.9rem;padding:.45rem .7rem;border-radius:var(--radius-sm);color:var(--text-mist);">2. Problem statement</a>
+          <a href="#architecture" style="font-size:.9rem;padding:.45rem .7rem;border-radius:var(--radius-sm);color:var(--text-mist);">3. Architecture</a>
+          <a href="#relay" style="font-size:.9rem;padding:.45rem .7rem;border-radius:var(--radius-sm);color:var(--text-mist);">4. Relay network</a>
+          <a href="#security" style="font-size:.9rem;padding:.45rem .7rem;border-radius:var(--radius-sm);color:var(--text-mist);">5. Security model</a>
+          <a href="#tokenomics-section" style="font-size:.9rem;padding:.45rem .7rem;border-radius:var(--radius-sm);color:var(--text-mist);">6. Tokenomics</a>
+          <a href="#governance" style="font-size:.9rem;padding:.45rem .7rem;border-radius:var(--radius-sm);color:var(--text-mist);">7. Governance</a>
+          <a href="#audits" style="font-size:.9rem;padding:.45rem .7rem;border-radius:var(--radius-sm);color:var(--text-mist);">8. Audits</a>
+        </nav>
+        <hr class="divider">
+        <a href="#" class="btn btn-primary btn-block">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download PDF
+        </a>
+      </div>
+    </aside>
+
+    <!-- whitepaper body -->
+    <article data-reveal="right" style="display:flex;flex-direction:column;gap:var(--sp-5);">
+
+      <div id="abstract" class="card" style="padding:var(--sp-4);">
+        <h2 style="font-size:1.5rem;">1. Abstract</h2>
+        <p style="margin-top:1rem;">NOVA Protocol is a non-custodial, multi-chain value-transfer layer that enables users to move assets across heterogeneous blockchain networks without relinquishing custody at any point in the transaction lifecycle. Using an optimistic relay network secured by economic slashing and a 72-hour fraud window, NOVA achieves settlement finality in under one second while maintaining the cryptographic security guarantees of each underlying chain.</p>
+        <p style="margin-top:1rem;">This document describes the protocol architecture, relay design, security model, token economics and governance structure as implemented at protocol version 2.0.0.</p>
+      </div>
+
+      <div id="problem" class="card" style="padding:var(--sp-4);">
+        <h2 style="font-size:1.5rem;">2. Problem statement</h2>
+        <p style="margin-top:1rem;">Cross-chain value transfer today forces users to choose between speed and self-custody. Centralized bridges settle quickly but require custodial key management. Fully trustless bridges preserve custody but introduce multi-minute or multi-hour latency and poor user experience.</p>
+        <p style="margin-top:1rem;">NOVA resolves this tension with an optimistic architecture: relayers front liquidity instantly so users receive funds in under a second, while the underlying proof verification runs asynchronously within a 72-hour fraud window. If a relay is fraudulent, slashed collateral compensates affected users automatically.</p>
+      </div>
+
+      <div id="architecture" class="card" style="padding:var(--sp-4);">
+        <h2 style="font-size:1.5rem;">3. Architecture</h2>
+        <p style="margin-top:1rem;">The NOVA stack has three layers:</p>
+        <div style="margin-top:1rem;display:flex;flex-direction:column;gap:.7rem;">
+          <div class="card" style="padding:var(--sp-3);background:var(--bg-elevated-2);">
+            <strong>Router Layer</strong> — the user-facing smart contracts that receive transfer intents, verify signatures and emit relay events.
+          </div>
+          <div class="card" style="padding:var(--sp-3);background:var(--bg-elevated-2);">
+            <strong>Relay Network</strong> — a permissioned-but-open set of relay nodes that monitor events, front liquidity and post collateral bonds.
+          </div>
+          <div class="card" style="padding:var(--sp-3);background:var(--bg-elevated-2);">
+            <strong>Settlement Layer</strong> — on-chain light clients that verify relay proofs and slash fraudulent relayers within the 72-hour window.
+          </div>
+        </div>
+      </div>
+
+      <div id="relay" class="card" style="padding:var(--sp-4);">
+        <h2 style="font-size:1.5rem;">4. Relay network</h2>
+        <p style="margin-top:1rem;">Anyone may operate a relay node by staking a minimum bond of 100,000 NOVA. Relayers earn 0.05% of every transfer they settle. If a relay is proven fraudulent within the 72-hour window, the relayer's full bond is slashed and redistributed to the harmed user plus a 10% bug-bounty incentive for the fraud prover.</p>
+        <p style="margin-top:1rem;">The bond requirement scales with relay volume, ensuring that large relayers cannot profit from fraud even in adversarial conditions. Full bond mathematics are specified in Appendix A of the PDF version.</p>
+      </div>
+
+      <div id="security" class="card" style="padding:var(--sp-4);">
+        <h2 style="font-size:1.5rem;">5. Security model</h2>
+        <p style="margin-top:1rem;">NOVA's security rests on three complementary mechanisms: economic slashing (relayers lose more than they gain by cheating), cryptographic fraud proofs (on-chain light clients can verify any relay claim), and a 72-hour challenge window (sufficient time for any observer to detect and report fraud).</p>
+        <p style="margin-top:1rem;">Additionally, the protocol operates a $2M bug bounty program administered by the DAO. All contracts carry formal invariant documentation verified with Certora Prover.</p>
+      </div>
+
+      <div id="tokenomics-section" class="card" style="padding:var(--sp-4);">
+        <h2 style="font-size:1.5rem;">6. Tokenomics</h2>
+        <p style="margin-top:1rem;">$NOVA has a fixed supply of 250,000,000. No further tokens can be minted — the mint function was renounced at the token generation event. A 0.3% burn mechanism and quarterly buybacks create deflationary pressure proportional to protocol usage. Full allocation, vesting and utility details are covered in the <a href="tokenomics.html" style="color:var(--c-secondary);">Tokenomics page</a>.</p>
+      </div>
+
+      <div id="governance" class="card" style="padding:var(--sp-4);">
+        <h2 style="font-size:1.5rem;">7. Governance</h2>
+        <p style="margin-top:1rem;">Protocol governance uses a two-phase model. Any holder with 50,000 NOVA may submit a proposal, which enters a 72-hour review period followed by a 5-day on-chain vote. Simple majority with 5% quorum passes non-emergency proposals; upgrades to core contracts require 67% supermajority with 10% quorum.</p>
+        <p style="margin-top:1rem;">Emergency proposals (security patches) can be executed by a 5-of-9 multisig guardian council and ratified retroactively by the DAO within 14 days.</p>
+      </div>
+
+      <div id="audits" class="card" style="padding:var(--sp-4);">
+        <h2 style="font-size:1.5rem;">8. Audits</h2>
+        <div style="display:flex;flex-direction:column;gap:.7rem;margin-top:1rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;padding:.8rem 1rem;border:1px solid var(--border);border-radius:var(--radius-md);">
+            <div><strong>CertiK</strong> <span style="color:var(--text-mist-dim);font-size:.85rem;margin-left:.5rem;">Jan 2026</span></div>
+            <span class="badge badge-done">0 critical · 2 medium · resolved</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;padding:.8rem 1rem;border:1px solid var(--border);border-radius:var(--radius-md);">
+            <div><strong>Trail of Bits</strong> <span style="color:var(--text-mist-dim);font-size:.85rem;margin-left:.5rem;">Jun 2026</span></div>
+            <span class="badge badge-done">0 critical · 1 medium · resolved</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;padding:.8rem 1rem;border:1px solid var(--border);border-radius:var(--radius-md);">
+            <div><strong>Quantstamp</strong> <span style="color:var(--text-mist-dim);font-size:.85rem;margin-left:.5rem;">Sep 2026</span></div>
+            <span class="badge badge-done">0 critical · 0 medium · clean</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;padding:.8rem 1rem;border:1px solid var(--border);border-radius:var(--radius-md);">
+            <div><strong>PeckShield</strong> <span style="color:var(--text-mist-dim);font-size:.85rem;margin-left:.5rem;">Dec 2026</span></div>
+            <span class="badge badge-done">0 critical · 0 medium · clean</span>
+          </div>
+        </div>
+        <p style="margin-top:1rem;font-size:.88rem;">Full audit PDF reports are publicly available in the <a href="https://github.com" style="color:var(--c-secondary);" target="_blank" rel="noopener">NOVA GitHub repository</a>.</p>
+      </div>
+
+    </article>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a href="index.html" class="brand">
+          <img src="assets/images/logo/logo.svg" alt="NOVA Protocol logo">
+          NOVA
+        </a>
+        <p>Decentralized infrastructure for trading, staking and building across six chains — non-custodial, audited, community-owned.</p>
+        <div class="footer-socials">
+          <a href="#" class="icon-btn" aria-label="X / Twitter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l16 16M20 4 4 20"/></svg></a>
+          <a href="#" class="icon-btn" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></a>
+          <a href="#" class="icon-btn" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="3"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/></svg></a>
+          <a href="#" class="icon-btn" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-4 1.5-4-2-6-2m12 4v-3.5c0-1 .1-1.4-.5-2 2-.2 4-1 4-4.5a3.5 3.5 0 0 0-1-2.5 3.3 3.3 0 0 0-.1-2.5s-.9-.3-3 1a10 10 0 0 0-5 0c-2-1.3-3-1-3-1a3.3 3.3 0 0 0-.1 2.5A3.5 3.5 0 0 0 5 9.5c0 3.5 2 4.3 4 4.5-.6.6-.6 1.2-.5 2V19"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Company</h4><ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Resources</h4><ul>
+        <li><a href="whitepaper.html">Whitepaper</a></li>
+        <li><a href="tokenomics.html">Tokenomics</a></li>
+        <li><a href="roadmap.html">Roadmap</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="documentation/installation.html">Documentation</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Stay updated</h4>
+        <p style="font-size:.85rem;color:var(--text-mist);">Protocol notes, governance digests, no spam.</p>
+        <form class="footer-newsletter" data-newsletter-form>
+          <input type="email" placeholder="you@email.com" required aria-label="Email address">
+          <button type="submit" class="btn btn-primary btn-sm">Join</button>
+        </form>
+        <p data-newsletter-note style="font-size:.78rem;margin-top:.5rem;min-height:1em;"></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 NOVA Protocol. All rights reserved.</span>
+      <div class="legal-links"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Risk Disclosure</a></div>
+    </div>
+  </div>
+</footer>
+<button class="back-to-top" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

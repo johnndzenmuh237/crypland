@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deployment — NOVA Protocol Documentation</title>
+<meta name="description" content="Step-by-step guide to deploying the NOVA Protocol template to Netlify, Vercel, GitHub Pages, Cloudflare Pages or IPFS.">
+<link rel="icon" type="image/png" href="../assets/images/logo/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/themes.css">
+<link rel="stylesheet" href="../assets/css/darkmode.css">
+<link rel="stylesheet" href="../assets/css/animations.css">
+<link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body><header class="navbar">
+  <div class="container">
+    <a href="../index.html" class="brand">
+      <img src="../assets/images/logo/logo.svg" alt="NOVA Protocol logo">
+      NOVA <span style="font-size:.75rem;color:var(--text-mist-dim);font-family:var(--font-mono);margin-left:.3rem;">docs</span>
+    </a>
+    <div class="nav-actions">
+      <button class="icon-btn theme-toggle" data-theme-toggle aria-label="Toggle dark / light mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <a href="../index.html" class="btn btn-secondary btn-sm">← Back to site</a>
+    </div>
+  </div>
+</header>
+<section class="page-header">
+  <div class="node-field"></div>
+  <div class="container">
+    <div class="eyebrow" style="justify-content:center;">Documentation</div>
+    <h1>Deployment</h1>
+    <p class="lead" style="max-width:540px;margin-inline:auto;">No build step needed. Deploy the folder to any static host in under five minutes — with guides for Netlify, Vercel, GitHub Pages, Cloudflare and IPFS.</p>
+    <div class="breadcrumb"><a href="../index.html">Home</a><span>/</span><span>Documentation</span></div>
+  </div>
+</section>
+
+<!-- quick-jump -->
+<div style="border-bottom:1px solid var(--border);background:var(--bg-elevated);">
+  <div class="container" style="display:flex;gap:var(--sp-3);flex-wrap:wrap;padding-block:.8rem;font-size:.85rem;">
+    <a href="#checklist" style="color:var(--c-secondary);">Pre-deploy checklist</a>
+    <a href="#static"    style="color:var(--text-mist);">Static hosting</a>
+    <a href="#ipfs"      style="color:var(--text-mist);">IPFS</a>
+    <a href="#domain"    style="color:var(--text-mist);">Custom domain</a>
+    <a href="#forms"     style="color:var(--text-mist);">Forms</a>
+    <a href="#performance" style="color:var(--text-mist);">Performance</a>
+  </div>
+</div>
+
+<section class="tight">
+  <div class="container grid grid-2" style="align-items:flex-start;gap:var(--sp-5);">
+    <aside style="position:sticky;top:90px;" data-reveal="left">
+  <div class="card" style="padding:var(--sp-3);">
+    <h4 style="font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-mist-dim);margin-bottom:var(--sp-2);">Documentation</h4>
+    <nav style="display:flex;flex-direction:column;gap:.2rem;">
+      <a href="installation.html"  style="font-size:.9rem;padding:.55rem .8rem;border-radius:var(--radius-sm);color:var(--text-mist);display:block;">Installation</a>
+      <a href="customization.html" style="font-size:.9rem;padding:.55rem .8rem;border-radius:var(--radius-sm);color:var(--text-mist);display:block;">Customization</a>
+      <a href="deployment.html"    style="font-size:.9rem;padding:.55rem .8rem;border-radius:var(--radius-sm);color:var(--c-secondary);display:block;">Deployment</a>
+    </nav>
+    <hr class="divider" style="margin-block:var(--sp-2);">
+    <a href="../contact.html" class="btn btn-secondary btn-block btn-sm">Get support</a>
+  </div>
+</aside>
+    <article data-reveal="right" style="display:flex;flex-direction:column;gap:var(--sp-4);">
+      
+<!-- ── 1. Pre-deploy checklist ─────────────────────────────────────────── -->
+<div class="card" style="padding:var(--sp-4);" id="checklist">
+  <h2>Pre-deploy checklist</h2>
+  <p style="margin-top:.8rem;">Run through every item before uploading to production. A missed placeholder or broken relative path is the most common post-launch issue.</p>
+  <div style="margin-top:1.2rem;display:flex;flex-direction:column;gap:.65rem;">
+    <label style="display:flex;gap:.8rem;align-items:flex-start;cursor:pointer;font-size:.92rem;">
+      <input type="checkbox" style="margin-top:.2rem;accent-color:var(--c-secondary);">
+      Replace every instance of <strong>NOVA</strong> with your project name (use find-and-replace across all HTML files).
+    </label>
+    <label style="display:flex;gap:.8rem;align-items:flex-start;cursor:pointer;font-size:.92rem;">
+      <input type="checkbox" style="margin-top:.2rem;accent-color:var(--c-secondary);">
+      Drop your logo SVG into <code>assets/images/logo/logo.svg</code> and a 32&times;32&thinsp;px PNG into <code>assets/images/logo/favicon.png</code>.
+    </label>
+    <label style="display:flex;gap:.8rem;align-items:flex-start;cursor:pointer;font-size:.92rem;">
+      <input type="checkbox" style="margin-top:.2rem;accent-color:var(--c-secondary);">
+      Add partner / auditor logos to <code>assets/images/partners/</code> and update the <code>src</code> and <code>alt</code> attributes in each HTML file.
+    </label>
+    <label style="display:flex;gap:.8rem;align-items:flex-start;cursor:pointer;font-size:.92rem;">
+      <input type="checkbox" style="margin-top:.2rem;accent-color:var(--c-secondary);">
+      Add team and advisor photos to <code>assets/images/team/</code> and update <code>src</code> / <code>alt</code> attributes in <code>team.html</code>.
+    </label>
+    <label style="display:flex;gap:.8rem;align-items:flex-start;cursor:pointer;font-size:.92rem;">
+      <input type="checkbox" style="margin-top:.2rem;accent-color:var(--c-secondary);">
+      Add blog post hero images to <code>assets/images/blog/</code> and update <code>blog.html</code> accordingly.
+    </label>
+    <label style="display:flex;gap:.8rem;align-items:flex-start;cursor:pointer;font-size:.92rem;">
+      <input type="checkbox" style="margin-top:.2rem;accent-color:var(--c-secondary);">
+      Update all <code>mailto:</code> and social-media <code>href</code> values in every footer and the contact page.
+    </label>
+    <label style="display:flex;gap:.8rem;align-items:flex-start;cursor:pointer;font-size:.92rem;">
+      <input type="checkbox" style="margin-top:.2rem;accent-color:var(--c-secondary);">
+      Replace the placeholder contract address (<code>0x7a3F…b29C1d</code>) in <code>tokenomics.html</code> and <code>whitepaper.html</code>.
+    </label>
+    <label style="display:flex;gap:.8rem;align-items:flex-start;cursor:pointer;font-size:.92rem;">
+      <input type="checkbox" style="margin-top:.2rem;accent-color:var(--c-secondary);">
+      Update the <code>&lt;meta name="description"&gt;</code> tag in every page's <code>&lt;head&gt;</code> with your actual copy.
+    </label>
+    <label style="display:flex;gap:.8rem;align-items:flex-start;cursor:pointer;font-size:.92rem;">
+      <input type="checkbox" style="margin-top:.2rem;accent-color:var(--c-secondary);">
+      Wire the newsletter form and contact form to your backend (Mailchimp, Resend, Formspree, etc.) — see the forms section below.
+    </label>
+    <label style="display:flex;gap:.8rem;align-items:flex-start;cursor:pointer;font-size:.92rem;">
+      <input type="checkbox" style="margin-top:.2rem;accent-color:var(--c-secondary);">
+      Run a broken-link check (e.g. <code>npx linkinator . --recurse</code>) before going live.
+    </label>
+    <label style="display:flex;gap:.8rem;align-items:flex-start;cursor:pointer;font-size:.92rem;">
+      <input type="checkbox" style="margin-top:.2rem;accent-color:var(--c-secondary);">
+      Test the site at 375&thinsp;px, 768&thinsp;px and 1280&thinsp;px viewport widths — mobile nav, cards and charts should all render cleanly.
+    </label>
+    <label style="display:flex;gap:.8rem;align-items:flex-start;cursor:pointer;font-size:.92rem;">
+      <input type="checkbox" style="margin-top:.2rem;accent-color:var(--c-secondary);">
+      Verify dark &harr; light mode toggle and at least one colour-theme preset in both modes.
+    </label>
+  </div>
+</div>
+
+<!-- ── 2. Plain static hosting ─────────────────────────────────────────── -->
+<div class="card" style="padding:var(--sp-4);" id="static">
+  <h2>Static hosting (no build step)</h2>
+  <p style="margin-top:.8rem;">The template is pure HTML/CSS/JS — no bundler required. Drag the entire <code>crypto-landing-pro/</code> folder into any static host and it works out of the box.</p>
+
+  <div style="display:flex;flex-direction:column;gap:var(--sp-3);margin-top:1.2rem;">
+
+    <div class="card" style="padding:var(--sp-3);background:var(--bg-elevated-2);">
+      <h4 style="margin-bottom:.5rem;">Netlify (recommended — free tier is generous)</h4>
+      <p style="font-size:.9rem;margin-bottom:.8rem;">Drag-and-drop deploy — no account required for the first deploy:</p>
+      <ol style="padding-left:1.4rem;font-size:.9rem;display:flex;flex-direction:column;gap:.4rem;">
+        <li>Go to <strong>app.netlify.com/drop</strong></li>
+        <li>Drag the <code>crypto-landing-pro/</code> folder onto the page</li>
+        <li>Your site is live in under 30 seconds with a <code>.netlify.app</code> URL</li>
+        <li>Connect a custom domain in Site settings → Domain management</li>
+      </ol>
+      <p style="font-size:.88rem;margin-top:.8rem;">For CI deploys, add a <code>netlify.toml</code> at the project root:</p>
+      <div class="card" style="background:var(--bg-elevated-2);padding:0;overflow:hidden;">
+      <div style="padding:.5rem 1rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:.75rem;color:var(--text-mist-dim);font-family:var(--font-mono);">toml</span>
+        <button class="btn btn-ghost btn-sm" style="font-size:.75rem;">Copy</button>
+      </div>
+      <pre style="margin:0;padding:1.2rem;font-family:var(--font-mono);font-size:.85rem;overflow-x:auto;color:var(--c-secondary);line-height:1.6;"><code>[build]
+  publish = "crypto-landing-pro"</code></pre>
+    </div>
+    </div>
+
+    <div class="card" style="padding:var(--sp-3);background:var(--bg-elevated-2);">
+      <h4 style="margin-bottom:.5rem;">Vercel</h4>
+      <div class="card" style="background:var(--bg-elevated-2);padding:0;overflow:hidden;">
+      <div style="padding:.5rem 1rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:.75rem;color:var(--text-mist-dim);font-family:var(--font-mono);">bash</span>
+        <button class="btn btn-ghost btn-sm" style="font-size:.75rem;">Copy</button>
+      </div>
+      <pre style="margin:0;padding:1.2rem;font-family:var(--font-mono);font-size:.85rem;overflow-x:auto;color:var(--c-secondary);line-height:1.6;"><code># Install Vercel CLI
+npm i -g vercel
+
+# From inside the crypto-landing-pro/ folder:
+cd crypto-landing-pro
+vercel --prod</code></pre>
+    </div>
+      <p style="font-size:.9rem;margin-top:.8rem;">Vercel auto-detects a static site and deploys immediately. Set the output directory to <code>./</code> in the Vercel dashboard if deploying from the repo root.</p>
+    </div>
+
+    <div class="card" style="padding:var(--sp-3);background:var(--bg-elevated-2);">
+      <h4 style="margin-bottom:.5rem;">GitHub Pages</h4>
+      <div class="card" style="background:var(--bg-elevated-2);padding:0;overflow:hidden;">
+      <div style="padding:.5rem 1rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:.75rem;color:var(--text-mist-dim);font-family:var(--font-mono);">bash</span>
+        <button class="btn btn-ghost btn-sm" style="font-size:.75rem;">Copy</button>
+      </div>
+      <pre style="margin:0;padding:1.2rem;font-family:var(--font-mono);font-size:.85rem;overflow-x:auto;color:var(--c-secondary);line-height:1.6;"><code># Push the folder contents to a gh-pages branch
+git subtree push --prefix crypto-landing-pro origin gh-pages</code></pre>
+    </div>
+      <p style="font-size:.9rem;margin-top:.8rem;">Then enable Pages in your repo Settings → Pages → Source: <em>Deploy from branch → gh-pages → / (root)</em>.</p>
+      <p style="font-size:.88rem;margin-top:.6rem;color:var(--text-mist-dim);">Note: relative asset paths work on GitHub Pages as long as you deploy from the folder root, not a subdirectory.</p>
+    </div>
+
+    <div class="card" style="padding:var(--sp-3);background:var(--bg-elevated-2);">
+      <h4 style="margin-bottom:.5rem;">Cloudflare Pages</h4>
+      <div class="card" style="background:var(--bg-elevated-2);padding:0;overflow:hidden;">
+      <div style="padding:.5rem 1rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:.75rem;color:var(--text-mist-dim);font-family:var(--font-mono);">bash</span>
+        <button class="btn btn-ghost btn-sm" style="font-size:.75rem;">Copy</button>
+      </div>
+      <pre style="margin:0;padding:1.2rem;font-family:var(--font-mono);font-size:.85rem;overflow-x:auto;color:var(--c-secondary);line-height:1.6;"><code># Connect your GitHub repo in the Cloudflare Pages dashboard
+# Build settings:
+#   Framework preset: None
+#   Build command: (leave blank)
+#   Build output directory: crypto-landing-pro</code></pre>
+    </div>
+    </div>
+
+    <div class="card" style="padding:var(--sp-3);background:var(--bg-elevated-2);">
+      <h4 style="margin-bottom:.5rem;">Traditional web server (Apache / Nginx)</h4>
+      <div class="card" style="background:var(--bg-elevated-2);padding:0;overflow:hidden;">
+      <div style="padding:.5rem 1rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:.75rem;color:var(--text-mist-dim);font-family:var(--font-mono);">nginx</span>
+        <button class="btn btn-ghost btn-sm" style="font-size:.75rem;">Copy</button>
+      </div>
+      <pre style="margin:0;padding:1.2rem;font-family:var(--font-mono);font-size:.85rem;overflow-x:auto;color:var(--c-secondary);line-height:1.6;"><code># Apache — upload via FTP/SFTP and confirm .htaccess is uploaded
+# Nginx — point root to the folder
+server {{
+    listen 80;
+    server_name yourdomain.com;
+    root /var/www/crypto-landing-pro;
+    index index.html;
+    location / {{
+        try_files $uri $uri/ /index.html;
+    }}
+}}</code></pre>
+    </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── 3. IPFS / Decentralised ─────────────────────────────────────────── -->
+<div class="card" style="padding:var(--sp-4);" id="ipfs">
+  <h2>IPFS &amp; decentralised hosting</h2>
+  <p style="margin-top:.8rem;">For a censorship-resistant deploy, pin the folder to IPFS and point an ENS or DNS record at the CID.</p>
+
+  <div style="display:flex;flex-direction:column;gap:var(--sp-3);margin-top:1.2rem;">
+
+    <div class="card" style="padding:var(--sp-3);background:var(--bg-elevated-2);">
+      <h4 style="margin-bottom:.5rem;">Fleek (IPFS + ENS in one click)</h4>
+      <ol style="padding-left:1.4rem;font-size:.9rem;display:flex;flex-direction:column;gap:.4rem;">
+        <li>Sign in at <strong>fleek.xyz</strong> with your GitHub account</li>
+        <li>Create a new site, select your repo, set build output to <code>crypto-landing-pro/</code></li>
+        <li>Fleek pins to IPFS and exposes a <code>.on.fleek.app</code> URL plus the raw IPFS CID</li>
+        <li>Link your ENS name in the Fleek dashboard under Domains</li>
+      </ol>
+    </div>
+
+    <div class="card" style="padding:var(--sp-3);background:var(--bg-elevated-2);">
+      <h4 style="margin-bottom:.5rem;">Manual IPFS pin with Pinata</h4>
+      <div class="card" style="background:var(--bg-elevated-2);padding:0;overflow:hidden;">
+      <div style="padding:.5rem 1rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:.75rem;color:var(--text-mist-dim);font-family:var(--font-mono);">bash</span>
+        <button class="btn btn-ghost btn-sm" style="font-size:.75rem;">Copy</button>
+      </div>
+      <pre style="margin:0;padding:1.2rem;font-family:var(--font-mono);font-size:.85rem;overflow-x:auto;color:var(--c-secondary);line-height:1.6;"><code># Install the Pinata CLI
+npm install -g pinata-upload-cli
+
+# Pin your folder
+pinata-upload crypto-landing-pro/ --name "MyProject Landing"
+
+# You'll receive a CID — add a DNS TXT record:
+# _dnslink.yourdomain.com  TXT  "dnslink=/ipfs/YOUR_CID"</code></pre>
+    </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── 4. Custom domain & HTTPS ────────────────────────────────────────── -->
+<div class="card" style="padding:var(--sp-4);" id="domain">
+  <h2>Custom domain &amp; HTTPS</h2>
+  <p style="margin-top:.8rem;">All four major static hosts (Netlify, Vercel, Cloudflare Pages, GitHub Pages) provision Let's Encrypt TLS certificates automatically when you add a custom domain. The general steps are:</p>
+  <ol style="margin-top:1rem;padding-left:1.4rem;font-size:.92rem;display:flex;flex-direction:column;gap:.55rem;">
+    <li>Add your domain in the host's dashboard under <em>Domains</em> or <em>Custom domains</em>.</li>
+    <li>Create a <strong>CNAME</strong> record pointing your subdomain (<code>www</code>) at the host's provided alias (e.g. <code>yoursite.netlify.app</code>).</li>
+    <li>For a root domain, create an <strong>ALIAS</strong> or <strong>ANAME</strong> record (or use the host's nameservers directly).</li>
+    <li>Wait up to 72 hours for DNS propagation; the TLS certificate is provisioned automatically once DNS resolves.</li>
+    <li>Enforce HTTPS in host settings — most hosts do this by default.</li>
+  </ol>
+</div>
+
+<!-- ── 5. Connecting forms ─────────────────────────────────────────────── -->
+<div class="card" style="padding:var(--sp-4);" id="forms">
+  <h2>Connecting the contact &amp; newsletter forms</h2>
+  <p style="margin-top:.8rem;">Both forms submit via JavaScript — replace the stub handlers in <code>main.js</code> and <code>contact.html</code> with a real endpoint. Three common approaches:</p>
+
+  <div style="display:flex;flex-direction:column;gap:var(--sp-3);margin-top:1.2rem;">
+
+    <div class="card" style="padding:var(--sp-3);background:var(--bg-elevated-2);">
+      <h4 style="margin-bottom:.5rem;">Formspree (zero-backend, free tier)</h4>
+      <p style="font-size:.9rem;margin-bottom:.8rem;">Replace the <code>id="contact-form"</code> action in <code>contact.html</code>:</p>
+      <div class="card" style="background:var(--bg-elevated-2);padding:0;overflow:hidden;">
+      <div style="padding:.5rem 1rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:.75rem;color:var(--text-mist-dim);font-family:var(--font-mono);">html</span>
+        <button class="btn btn-ghost btn-sm" style="font-size:.75rem;">Copy</button>
+      </div>
+      <pre style="margin:0;padding:1.2rem;font-family:var(--font-mono);font-size:.85rem;overflow-x:auto;color:var(--c-secondary);line-height:1.6;"><code>&lt;form action="https://formspree.io/f/YOUR_FORM_ID" method="POST"&gt;</code></pre>
+    </div>
+      <p style="font-size:.88rem;margin-top:.6rem;color:var(--text-mist-dim);">Or keep the JS submit handler and send a <code>fetch</code> POST to the Formspree endpoint.</p>
+    </div>
+
+    <div class="card" style="padding:var(--sp-3);background:var(--bg-elevated-2);">
+      <h4 style="margin-bottom:.5rem;">Resend (email API — recommended for newsletters)</h4>
+      <div class="card" style="background:var(--bg-elevated-2);padding:0;overflow:hidden;">
+      <div style="padding:.5rem 1rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:.75rem;color:var(--text-mist-dim);font-family:var(--font-mono);">javascript</span>
+        <button class="btn btn-ghost btn-sm" style="font-size:.75rem;">Copy</button>
+      </div>
+      <pre style="margin:0;padding:1.2rem;font-family:var(--font-mono);font-size:.85rem;overflow-x:auto;color:var(--c-secondary);line-height:1.6;"><code>// In a serverless function (Netlify / Vercel)
+import { Resend } from 'resend';
+const resend = new Resend(process.env.RESEND_API_KEY);
+
+export default async function handler(req, res) {{
+  const {{ email, name, message }} = req.body;
+  await resend.emails.send({{
+    from: 'hello@yourdomain.com',
+    to: 'team@yourdomain.com',
+    subject: `New message from ${{name}}`,
+    html: `<p>${{message}}</p>`,
+  }});
+  res.json({{ ok: true }});
+}}</code></pre>
+    </div>
+    </div>
+
+    <div class="card" style="padding:var(--sp-3);background:var(--bg-elevated-2);">
+      <h4 style="margin-bottom:.5rem;">Netlify Forms (no extra service needed)</h4>
+      <p style="font-size:.9rem;margin-bottom:.8rem;">Add <code>data-netlify="true"</code> and a hidden field to any form — Netlify intercepts submissions automatically:</p>
+      <div class="card" style="background:var(--bg-elevated-2);padding:0;overflow:hidden;">
+      <div style="padding:.5rem 1rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:.75rem;color:var(--text-mist-dim);font-family:var(--font-mono);">html</span>
+        <button class="btn btn-ghost btn-sm" style="font-size:.75rem;">Copy</button>
+      </div>
+      <pre style="margin:0;padding:1.2rem;font-family:var(--font-mono);font-size:.85rem;overflow-x:auto;color:var(--c-secondary);line-height:1.6;"><code>&lt;form name="contact" data-netlify="true"&gt;
+  &lt;input type="hidden" name="form-name" value="contact"&gt;
+  &lt;!-- ... your existing fields ... --&gt;
+&lt;/form&gt;</code></pre>
+    </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── 6. Performance tips ─────────────────────────────────────────────── -->
+<div class="card" style="padding:var(--sp-4);" id="performance">
+  <h2>Performance &amp; SEO tips</h2>
+  <div style="display:flex;flex-direction:column;gap:.8rem;margin-top:1rem;">
+    <div style="display:flex;gap:.8rem;align-items:flex-start;font-size:.92rem;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--c-secondary)" stroke-width="2" style="width:16px;height:16px;margin-top:.15rem;flex-shrink:0;"><path d="M20 6 9 17l-5-5"/></svg>
+      <div><strong>Compress images</strong> — convert PNGs and JPEGs to WebP. Use <code>width</code> and <code>height</code> attributes on every <code>&lt;img&gt;</code> to eliminate layout shift.</div>
+    </div>
+    <div style="display:flex;gap:.8rem;align-items:flex-start;font-size:.92rem;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--c-secondary)" stroke-width="2" style="width:16px;height:16px;margin-top:.15rem;flex-shrink:0;"><path d="M20 6 9 17l-5-5"/></svg>
+      <div><strong>Self-host fonts</strong> — download the Google Fonts WOFF2 files, place them in <code>assets/fonts/</code>, and replace the Google Fonts <code>&lt;link&gt;</code> tag with a local <code>@font-face</code> declaration to eliminate the external round-trip.</div>
+    </div>
+    <div style="display:flex;gap:.8rem;align-items:flex-start;font-size:.92rem;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--c-secondary)" stroke-width="2" style="width:16px;height:16px;margin-top:.15rem;flex-shrink:0;"><path d="M20 6 9 17l-5-5"/></svg>
+      <div><strong>Add <code>&lt;meta&gt;</code> OG tags</strong> — add <code>og:title</code>, <code>og:description</code>, <code>og:image</code> and <code>twitter:card</code> to each page's <code>&lt;head&gt;</code> for clean social sharing previews.</div>
+    </div>
+    <div style="display:flex;gap:.8rem;align-items:flex-start;font-size:.92rem;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--c-secondary)" stroke-width="2" style="width:16px;height:16px;margin-top:.15rem;flex-shrink:0;"><path d="M20 6 9 17l-5-5"/></svg>
+      <div><strong>Minify CSS &amp; JS</strong> — if you need to shave every byte, pipe the assets through <code>lightningcss</code> and <code>terser</code>. For most hosting platforms the gzip/Brotli compression they apply is sufficient.</div>
+    </div>
+    <div style="display:flex;gap:.8rem;align-items:flex-start;font-size:.92rem;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--c-secondary)" stroke-width="2" style="width:16px;height:16px;margin-top:.15rem;flex-shrink:0;"><path d="M20 6 9 17l-5-5"/></svg>
+      <div><strong>Add a <code>sitemap.xml</code></strong> — create a simple sitemap listing all ten HTML pages and submit it to Google Search Console for faster indexing.</div>
+    </div>
+    <div style="display:flex;gap:.8rem;align-items:flex-start;font-size:.92rem;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--c-secondary)" stroke-width="2" style="width:16px;height:16px;margin-top:.15rem;flex-shrink:0;"><path d="M20 6 9 17l-5-5"/></svg>
+      <div><strong>Set cache headers</strong> — on Netlify/Cloudflare, set long-lived cache headers on <code>assets/</code> (versioned filenames or query strings) and short TTLs on HTML files so updates propagate quickly.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── 7. All done ─────────────────────────────────────────────────────── -->
+<div class="card" style="padding:var(--sp-4);background:linear-gradient(135deg,rgba(108,92,231,.12),rgba(0,229,199,.08));border-color:rgba(108,92,231,.3);">
+  <h2>You're all set 🎉</h2>
+  <p style="margin-top:.8rem;">Your site is ready to launch. If you run into anything not covered here, open a thread in the <a href="../contact.html" style="color:var(--c-secondary);">Discord #help channel</a> — the team typically replies within a few hours.</p>
+  <div style="display:flex;gap:var(--sp-3);margin-top:1.5rem;flex-wrap:wrap;">
+    <a href="installation.html" class="btn btn-secondary btn-sm">← Installation</a>
+    <a href="customization.html" class="btn btn-secondary btn-sm">← Customization</a>
+    <a href="../contact.html" class="btn btn-primary btn-sm">Get support</a>
+  </div>
+</div>
+
+    </article>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a href="../index.html" class="brand">
+          <img src="../assets/images/logo/logo.svg" alt="NOVA Protocol logo">
+          NOVA
+        </a>
+        <p>Decentralized infrastructure for trading, staking and building across six chains — non-custodial, audited, community-owned.</p>
+        <div class="footer-socials">
+          <a href="#" class="icon-btn" aria-label="X / Twitter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l16 16M20 4 4 20"/></svg></a>
+          <a href="#" class="icon-btn" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></a>
+          <a href="#" class="icon-btn" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="3"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/></svg></a>
+          <a href="#" class="icon-btn" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-4 1.5-4-2-6-2m12 4v-3.5c0-1 .1-1.4-.5-2 2-.2 4-1 4-4.5a3.5 3.5 0 0 0-1-2.5 3.3 3.3 0 0 0-.1-2.5s-.9-.3-3 1a10 10 0 0 0-5 0c-2-1.3-3-1-3-1a3.3 3.3 0 0 0-.1 2.5A3.5 3.5 0 0 0 5 9.5c0 3.5 2 4.3 4 4.5-.6.6-.6 1.2-.5 2V19"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Company</h4><ul>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../team.html">Team</a></li>
+        <li><a href="../blog.html">Blog</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Resources</h4><ul>
+        <li><a href="../whitepaper.html">Whitepaper</a></li>
+        <li><a href="../tokenomics.html">Tokenomics</a></li>
+        <li><a href="../roadmap.html">Roadmap</a></li>
+        <li><a href="../faq.html">FAQ</a></li>
+        <li><a href="../documentation/installation.html">Documentation</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Stay updated</h4>
+        <p style="font-size:.85rem;color:var(--text-mist);">Protocol notes, governance digests, no spam.</p>
+        <form class="footer-newsletter" data-newsletter-form>
+          <input type="email" placeholder="you@email.com" required aria-label="Email address">
+          <button type="submit" class="btn btn-primary btn-sm">Join</button>
+        </form>
+        <p data-newsletter-note style="font-size:.78rem;margin-top:.5rem;min-height:1em;"></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 NOVA Protocol. All rights reserved.</span>
+      <div class="legal-links"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Risk Disclosure</a></div>
+    </div>
+  </div>
+</footer>
+<button class="back-to-top" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

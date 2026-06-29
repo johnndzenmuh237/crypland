@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Installation — NOVA Protocol Documentation</title>
+<meta name="description" content="Step-by-step guide to installing the NOVA Protocol SDK and making your first cross-chain transfer.">
+<link rel="icon" type="image/png" href="../assets/images/logo/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/themes.css">
+<link rel="stylesheet" href="../assets/css/darkmode.css">
+<link rel="stylesheet" href="../assets/css/animations.css">
+<link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body><header class="navbar">
+  <div class="container">
+    <a href="../index.html" class="brand">
+      <img src="../assets/images/logo/logo.svg" alt="NOVA Protocol logo">
+      NOVA <span style="font-size:.75rem;color:var(--text-mist-dim);font-family:var(--font-mono);margin-left:.3rem;">docs</span>
+    </a>
+    <div class="nav-actions">
+      <button class="icon-btn theme-toggle" data-theme-toggle aria-label="Toggle dark / light mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <a href="../index.html" class="btn btn-secondary btn-sm">← Back to site</a>
+    </div>
+  </div>
+</header><section class="page-header">
+  <div class="node-field"></div>
+  <div class="container">
+    <div class="eyebrow" style="justify-content:center;">Documentation</div>
+    <h1>Installation</h1>
+    <p class="lead" style="max-width:540px;margin-inline:auto;">Get the NOVA SDK running in your project and execute your first cross-chain transfer.</p>
+    <div class="breadcrumb"><a href="../index.html">Home</a><span>/</span><span>Documentation</span></div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="container grid grid-2" style="align-items:flex-start;gap:var(--sp-5);">
+    <aside style="position:sticky;top:90px;" data-reveal="left">
+      <div class="card" style="padding:var(--sp-3);">
+        <h4 style="font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-mist-dim);margin-bottom:var(--sp-2);">Documentation</h4>
+        <nav style="display:flex;flex-direction:column;gap:.2rem;"><a href="installation.html" style="font-size:.9rem;padding:.55rem .8rem;border-radius:var(--radius-sm);color:var(--c-secondary);display:block;">Installation</a><a href="customization.html" style="font-size:.9rem;padding:.55rem .8rem;border-radius:var(--radius-sm);color:var(--text-mist);display:block;">Customization</a><a href="deployment.html" style="font-size:.9rem;padding:.55rem .8rem;border-radius:var(--radius-sm);color:var(--text-mist);display:block;">Deployment</a></nav>
+        <hr class="divider" style="margin-block:var(--sp-2);">
+        <a href="../contact.html" class="btn btn-secondary btn-block btn-sm">Get support</a>
+      </div>
+    </aside>
+    <article data-reveal="right" style="display:flex;flex-direction:column;gap:var(--sp-4);">
+      
+<div class="card" style="padding:var(--sp-4);">
+  <h2>Requirements</h2>
+  <p style="margin-top:.8rem;">Before installing the NOVA SDK make sure you have the following in your development environment:</p>
+  <ul style="margin-top:1rem;display:flex;flex-direction:column;gap:.5rem;padding-left:0;list-style:none;">
+    <li style="display:flex;gap:.6rem;align-items:center;font-size:.92rem;"><svg viewBox="0 0 24 24" fill="none" stroke="var(--c-secondary)" stroke-width="2" style="width:15px;height:15px;flex-shrink:0;"><path d="M20 6 9 17l-5-5"/></svg>Node.js v18 or higher</li>
+    <li style="display:flex;gap:.6rem;align-items:center;font-size:.92rem;"><svg viewBox="0 0 24 24" fill="none" stroke="var(--c-secondary)" stroke-width="2" style="width:15px;height:15px;flex-shrink:0;"><path d="M20 6 9 17l-5-5"/></svg>npm v9+ or yarn v1.22+</li>
+    <li style="display:flex;gap:.6rem;align-items:center;font-size:.92rem;"><svg viewBox="0 0 24 24" fill="none" stroke="var(--c-secondary)" stroke-width="2" style="width:15px;height:15px;flex-shrink:0;"><path d="M20 6 9 17l-5-5"/></svg>An EVM-compatible RPC endpoint (Alchemy, Infura, or your own node)</li>
+    <li style="display:flex;gap:.6rem;align-items:center;font-size:.92rem;"><svg viewBox="0 0 24 24" fill="none" stroke="var(--c-secondary)" stroke-width="2" style="width:15px;height:15px;flex-shrink:0;"><path d="M20 6 9 17l-5-5"/></svg>A wallet private key or signer for signing transactions</li>
+  </ul>
+</div>
+
+<div class="card" style="padding:var(--sp-4);">
+  <h2>Install the SDK</h2>
+  <p style="margin-top:.8rem;">Install via npm or yarn:</p>
+  <div class="card" style="background:var(--bg-elevated-2);padding:0;overflow:hidden;">
+      <div style="padding:.5rem 1rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:.75rem;color:var(--text-mist-dim);font-family:var(--font-mono);">bash</span>
+        <button class="btn btn-ghost btn-sm" data-copy="npm install @nova-protocol/sdk" style="font-size:.75rem;">Copy</button>
+      </div>
+      <pre style="margin:0;padding:1.2rem;font-family:var(--font-mono);font-size:.85rem;overflow-x:auto;color:var(--c-secondary);line-height:1.6;"><code>npm install @nova-protocol/sdk</code></pre>
+    </div>
+  <div class="card" style="background:var(--bg-elevated-2);padding:0;overflow:hidden;">
+      <div style="padding:.5rem 1rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:.75rem;color:var(--text-mist-dim);font-family:var(--font-mono);">bash</span>
+        <button class="btn btn-ghost btn-sm" data-copy="yarn add @nova-protocol/sdk" style="font-size:.75rem;">Copy</button>
+      </div>
+      <pre style="margin:0;padding:1.2rem;font-family:var(--font-mono);font-size:.85rem;overflow-x:auto;color:var(--c-secondary);line-height:1.6;"><code>yarn add @nova-protocol/sdk</code></pre>
+    </div>
+</div>
+
+<div class="card" style="padding:var(--sp-4);">
+  <h2>Quick start</h2>
+  <p style="margin-top:.8rem;">Initialize the client and execute your first cross-chain transfer:</p>
+  <div class="card" style="background:var(--bg-elevated-2);padding:0;overflow:hidden;">
+      <div style="padding:.5rem 1rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:.75rem;color:var(--text-mist-dim);font-family:var(--font-mono);">typescript</span>
+        <button class="btn btn-ghost btn-sm" data-copy="import {{ NovaClient }} from '@nova-protocol/sdk';" style="font-size:.75rem;">Copy</button>
+      </div>
+      <pre style="margin:0;padding:1.2rem;font-family:var(--font-mono);font-size:.85rem;overflow-x:auto;color:var(--c-secondary);line-height:1.6;"><code>import {{ NovaClient }} from '@nova-protocol/sdk';
+
+const client = new NovaClient({{
+  // Replace with your RPC endpoints
+  rpcUrls: {{
+    ethereum: 'https://eth-mainnet.alchemyapi.io/v2/YOUR_KEY',
+    arbitrum: 'https://arb-mainnet.g.alchemy.com/v2/YOUR_KEY',
+  }},
+}});
+
+// Get a route quote
+const quote = await client.getQuote({{
+  fromChain: 'ethereum',
+  toChain: 'arbitrum',
+  token: 'USDC',
+  amount: '1000000000', // 1,000 USDC (6 decimals)
+  recipient: '0xYourAddressHere',
+}});
+
+console.log(`Best route: $${{quote.estimatedOutput}} USDC`);
+console.log(`Estimated time: $${{quote.estimatedTimeMs}}ms`);
+
+// Execute the transfer (requires a signer)
+const tx = await client.transfer(quote, signer);
+console.log(`Transfer hash: $${{tx.hash}}`);</code></pre>
+    </div>
+</div>
+
+<div class="card" style="padding:var(--sp-4);">
+  <h2>Environment variables</h2>
+  <p style="margin-top:.8rem;">Store sensitive values in a <code>.env</code> file — never commit private keys to version control.</p>
+  <div class="card" style="background:var(--bg-elevated-2);padding:0;overflow:hidden;">
+      <div style="padding:.5rem 1rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:.75rem;color:var(--text-mist-dim);font-family:var(--font-mono);">.env</span>
+        <button class="btn btn-ghost btn-sm" data-copy="NOVA_RPC_ETH=https://eth-mainnet.alchemyapi.io/v2/YOUR_KEY" style="font-size:.75rem;">Copy</button>
+      </div>
+      <pre style="margin:0;padding:1.2rem;font-family:var(--font-mono);font-size:.85rem;overflow-x:auto;color:var(--c-secondary);line-height:1.6;"><code>NOVA_RPC_ETH=https://eth-mainnet.alchemyapi.io/v2/YOUR_KEY
+NOVA_RPC_ARB=https://arb-mainnet.g.alchemy.com/v2/YOUR_KEY
+NOVA_RPC_BASE=https://base-mainnet.g.alchemy.com/v2/YOUR_KEY
+NOVA_PRIVATE_KEY=0x...</code></pre>
+    </div>
+</div>
+
+<div class="card" style="padding:var(--sp-4);">
+  <h2>Verify installation</h2>
+  <p style="margin-top:.8rem;">Run the built-in health check to confirm your RPC connections are live:</p>
+  <div class="card" style="background:var(--bg-elevated-2);padding:0;overflow:hidden;">
+      <div style="padding:.5rem 1rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:.75rem;color:var(--text-mist-dim);font-family:var(--font-mono);">bash</span>
+        <button class="btn btn-ghost btn-sm" data-copy="npx nova health-check --config .env" style="font-size:.75rem;">Copy</button>
+      </div>
+      <pre style="margin:0;padding:1.2rem;font-family:var(--font-mono);font-size:.85rem;overflow-x:auto;color:var(--c-secondary);line-height:1.6;"><code>npx nova health-check --config .env</code></pre>
+    </div>
+  <p style="margin-top:1rem;">A green tick beside each chain name means you're ready to go. Continue to <a href="customization.html" style="color:var(--c-secondary);">Customization</a> to configure supported chains and fee tiers.</p>
+</div>
+
+    </article>
+  </div>
+</section><footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a href="../index.html" class="brand">
+          <img src="../assets/images/logo/logo.svg" alt="NOVA Protocol logo">
+          NOVA
+        </a>
+        <p>Decentralized infrastructure for trading, staking and building across six chains — non-custodial, audited, community-owned.</p>
+        <div class="footer-socials">
+          <a href="#" class="icon-btn" aria-label="X / Twitter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l16 16M20 4 4 20"/></svg></a>
+          <a href="#" class="icon-btn" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></a>
+          <a href="#" class="icon-btn" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="3"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/></svg></a>
+          <a href="#" class="icon-btn" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-4 1.5-4-2-6-2m12 4v-3.5c0-1 .1-1.4-.5-2 2-.2 4-1 4-4.5a3.5 3.5 0 0 0-1-2.5 3.3 3.3 0 0 0-.1-2.5s-.9-.3-3 1a10 10 0 0 0-5 0c-2-1.3-3-1-3-1a3.3 3.3 0 0 0-.1 2.5A3.5 3.5 0 0 0 5 9.5c0 3.5 2 4.3 4 4.5-.6.6-.6 1.2-.5 2V19"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Company</h4><ul>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../team.html">Team</a></li>
+        <li><a href="../blog.html">Blog</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Resources</h4><ul>
+        <li><a href="../whitepaper.html">Whitepaper</a></li>
+        <li><a href="../tokenomics.html">Tokenomics</a></li>
+        <li><a href="../roadmap.html">Roadmap</a></li>
+        <li><a href="../faq.html">FAQ</a></li>
+        <li><a href="../documentation/installation.html">Documentation</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Stay updated</h4>
+        <p style="font-size:.85rem;color:var(--text-mist);">Protocol notes, governance digests, no spam.</p>
+        <form class="footer-newsletter" data-newsletter-form>
+          <input type="email" placeholder="you@email.com" required aria-label="Email address">
+          <button type="submit" class="btn btn-primary btn-sm">Join</button>
+        </form>
+        <p data-newsletter-note style="font-size:.78rem;margin-top:.5rem;min-height:1em;"></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 NOVA Protocol. All rights reserved.</span>
+      <div class="legal-links"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Risk Disclosure</a></div>
+    </div>
+  </div>
+</footer>
+<button class="back-to-top" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

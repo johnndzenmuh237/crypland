@@ -1,0 +1,49 @@
+/* ==========================================================================
+   themes.css — alternate accent-color presets
+   Apply by setting an attribute on <html>, e.g.:
+     <html data-color-theme="ocean">
+   Leave the attribute off to use the default Indigo/Cyan palette from style.css.
+   Add as many presets as you like — each only needs to override the three
+   accent variables.
+   ========================================================================== */
+
+/* Ocean — blue / teal, suits exchanges & trading platforms */
+[data-color-theme="ocean"]{
+  --c-primary: #2E6BFF;
+  --c-primary-600: #2456D1;
+  --c-secondary: #21D4D4;
+  --c-tertiary: #FFC857;
+}
+
+/* Emerald — green / lime, suits DeFi & yield platforms */
+[data-color-theme="emerald"]{
+  --c-primary: #18B26B;
+  --c-primary-600: #129457;
+  --c-secondary: #9BFF6E;
+  --c-tertiary: #FFB84D;
+}
+
+/* Sunset — coral / magenta, suits NFT platforms */
+[data-color-theme="sunset"]{
+  --c-primary: #FF5C7A;
+  --c-primary-600: #E1486A;
+  --c-secondary: #FFA45C;
+  --c-tertiary: #C77DFF;
+}
+
+/* Graphite — monochrome / amber, suits institutional & wallet products */
+[data-color-theme="graphite"]{
+  --c-primary: #8C93A6;
+  --c-primary-600: #6E7690;
+  --c-secondary: #FFC857;
+  --c-tertiary: #6C5CE7;
+}
+
+/* Violet (default reference) — Indigo / Cyan, kept here for clarity if you
+   want to switch back explicitly with data-color-theme="violet" */
+[data-color-theme="violet"]{
+  --c-primary: #6C5CE7;
+  --c-primary-600: #5A4BD1;
+  --c-secondary: #00E5C7;
+  --c-tertiary: #FFB84D;
+}

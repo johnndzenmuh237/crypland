@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ — NOVA Protocol Frequently Asked Questions</title>
+<meta name="description" content="Find answers to common questions about NOVA Protocol, the $NOVA token, security, governance and how to get started.">
+<link rel="icon" type="image/png" href="assets/images/logo/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/themes.css">
+<link rel="stylesheet" href="assets/css/darkmode.css">
+<link rel="stylesheet" href="assets/css/animations.css">
+<link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+<header class="navbar">
+  <div class="container">
+    <a href="index.html" class="brand">
+      <img src="assets/images/logo/logo.svg" alt="NOVA Protocol logo">
+      NOVA
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="tokenomics.html">Tokenomics</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="ecosystem.html">Ecosystem</a>
+      <div class="dropdown">
+        <a href="#" aria-haspopup="true">Resources</a>
+        <div class="dropdown-menu">
+          <a href="whitepaper.html">Whitepaper</a>
+          <a href="team.html">Team</a>
+          <a href="faq.html">FAQ</a>
+          <a href="blog.html">Blog</a>
+          <a href="documentation/installation.html">Documentation</a>
+        </div>
+      </div>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn theme-toggle" data-theme-toggle aria-label="Toggle dark / light mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <a href="contact.html" class="btn btn-primary btn-sm">Launch App</a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-drawer">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="tokenomics.html">Tokenomics</a>
+    <a href="roadmap.html">Roadmap</a>
+    <a href="ecosystem.html">Ecosystem</a>
+    <a href="whitepaper.html">Whitepaper</a>
+    <a href="team.html">Team</a>
+    <a href="faq.html">FAQ</a>
+    <a href="blog.html">Blog</a>
+    <a href="contact.html">Contact</a>
+    <div class="hero-cta">
+      <a href="contact.html" class="btn btn-primary btn-block">Launch App</a>
+    </div>
+  </div>
+</header>
+
+<section class="page-header">
+  <div class="node-field"></div>
+  <div class="container">
+    <div class="eyebrow" style="justify-content:center;">FAQ</div>
+    <h1>Questions, answered</h1>
+    <p class="lead" style="max-width:540px;margin-inline:auto;">Can't find what you need? Open a ticket in the <a href="contact.html" style="color:var(--c-secondary);">Discord help channel</a> — the community team replies within 24 hours.</p>
+    <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>FAQ</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+
+    <div class="faq-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input type="text" placeholder="Search questions…" data-faq-search aria-label="Search FAQ">
+    </div>
+
+    <div class="faq-categories">
+      <button class="filter-chip active" data-faq-category="all">All topics</button>
+      <button class="filter-chip" data-faq-category="general">General</button>
+      <button class="filter-chip" data-faq-category="token">$NOVA Token</button>
+      <button class="filter-chip" data-faq-category="security">Security</button>
+      <button class="filter-chip" data-faq-category="governance">Governance</button>
+      <button class="filter-chip" data-faq-category="dev">Developers</button>
+    </div>
+
+    <div class="accordion" id="faq-accordion">
+
+      <!-- GENERAL -->
+      <div class="accordion-item" data-category="general">
+        <button class="accordion-trigger" aria-expanded="false">
+          Is NOVA Protocol custodial?
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-panel"><div class="accordion-panel-inner">
+          <p>No. NOVA never takes custody of user funds. Every transfer is signed locally by your wallet and executed directly on-chain — NOVA's relay nodes front liquidity but they never hold your private keys or have withdrawal authority over your assets.</p>
+        </div></div>
+      </div>
+
+      <div class="accordion-item" data-category="general">
+        <button class="accordion-trigger" aria-expanded="false">
+          Which blockchains does NOVA support?
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-panel"><div class="accordion-panel-inner">
+          <p>NOVA currently supports Ethereum, Arbitrum, Base, Optimism, Polygon and Solana. Additional chain integrations are prioritized by DAO governance vote — submit a proposal if you want to see a specific chain added.</p>
+        </div></div>
+      </div>
+
+      <div class="accordion-item" data-category="general">
+        <button class="accordion-trigger" aria-expanded="false">
+          How fast are cross-chain transfers?
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-panel"><div class="accordion-panel-inner">
+          <p>Users receive funds on the destination chain in under one second in the vast majority of cases. NOVA uses an optimistic relay model where relayers front liquidity immediately; the underlying proof verification runs asynchronously in the background within a 72-hour fraud window.</p>
+        </div></div>
+      </div>
+
+      <div class="accordion-item" data-category="general">
+        <button class="accordion-trigger" aria-expanded="false">
+          What wallets are compatible with NOVA?
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-panel"><div class="accordion-panel-inner">
+          <p>Any WalletConnect-compatible wallet works — MetaMask, Rabby, Coinbase Wallet, Ledger, Trezor and hundreds more. NOVA also ships its own NOVA Wallet app for both EVM and Solana native experiences.</p>
+        </div></div>
+      </div>
+
+      <!-- TOKEN -->
+      <div class="accordion-item" data-category="token">
+        <button class="accordion-trigger" aria-expanded="false">
+          What is $NOVA used for?
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-panel"><div class="accordion-panel-inner">
+          <p>$NOVA has four utilities: governance (1 NOVA = 1 vote), fee discounts (up to 40% reduction when staked), staking rewards (earn a share of protocol revenue), and collateral use in integrated lending markets.</p>
+        </div></div>
+      </div>
+
+      <div class="accordion-item" data-category="token">
+        <button class="accordion-trigger" aria-expanded="false">
+          What is the total supply of $NOVA?
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-panel"><div class="accordion-panel-inner">
+          <p>250,000,000 $NOVA — minted once at the token generation event. The mint function was renounced immediately, so no additional tokens can ever be created. A 0.3% burn per swap and quarterly buybacks reduce supply over time.</p>
+        </div></div>
+      </div>
+
+      <div class="accordion-item" data-category="token">
+        <button class="accordion-trigger" aria-expanded="false">
+          Where can I buy $NOVA?
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-panel"><div class="accordion-panel-inner">
+          <p>$NOVA is available on several decentralized exchanges including Uniswap v3 and Orca, as well as on select centralized exchanges. Always verify the contract address before buying: <span class="mono" style="font-size:.88rem;">0x7a3F…b29C1d</span>. Never purchase from unofficial links shared in Telegram or Discord DMs.</p>
+        </div></div>
+      </div>
+
+      <div class="accordion-item" data-category="token">
+        <button class="accordion-trigger" aria-expanded="false">
+          When do team tokens unlock?
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-panel"><div class="accordion-panel-inner">
+          <p>The 37.5 million team tokens are subject to a 12-month cliff from TGE, after which they vest linearly over 36 months. Advisor tokens have a 6-month cliff and 24-month vest. All unlock events are executed by on-chain vesting contracts with no manual intervention possible.</p>
+        </div></div>
+      </div>
+
+      <!-- SECURITY -->
+      <div class="accordion-item" data-category="security">
+        <button class="accordion-trigger" aria-expanded="false">
+          Has NOVA been audited?
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-panel"><div class="accordion-panel-inner">
+          <p>Yes — four times, by CertiK, Trail of Bits, Quantstamp and PeckShield. All audit reports are published in the <a href="whitepaper.html" style="color:var(--c-secondary);">whitepaper</a> section and in the public GitHub repository. Zero critical issues were found across all four audits.</p>
+        </div></div>
+      </div>
+
+      <div class="accordion-item" data-category="security">
+        <button class="accordion-trigger" aria-expanded="false">
+          What happens if a relay is fraudulent?
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-panel"><div class="accordion-panel-inner">
+          <p>Any relay proven fraudulent within the 72-hour window results in the relayer's entire bond being slashed. The harmed user is fully compensated from that bond, and a 10% bounty goes to whoever submitted the fraud proof. The economics make it provably unprofitable to cheat.</p>
+        </div></div>
+      </div>
+
+      <div class="accordion-item" data-category="security">
+        <button class="accordion-trigger" aria-expanded="false">
+          Is there a bug bounty program?
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-panel"><div class="accordion-panel-inner">
+          <p>Yes — NOVA operates a $2 million bug bounty program administered by the DAO. Critical vulnerabilities pay up to $500,000. Reports are submitted through the secure disclosure portal linked in the documentation.</p>
+        </div></div>
+      </div>
+
+      <!-- GOVERNANCE -->
+      <div class="accordion-item" data-category="governance">
+        <button class="accordion-trigger" aria-expanded="false">
+          How does NOVA governance work?
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-panel"><div class="accordion-panel-inner">
+          <p>Any holder with 50,000 NOVA may submit a proposal. It enters a 72-hour review period, then a 5-day on-chain vote. Standard proposals require simple majority with 5% quorum. Core contract upgrades require 67% supermajority with 10% quorum.</p>
+        </div></div>
+      </div>
+
+      <div class="accordion-item" data-category="governance">
+        <button class="accordion-trigger" aria-expanded="false">
+          Can I delegate my votes?
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-panel"><div class="accordion-panel-inner">
+          <p>Yes. Delegation is supported natively — you can delegate to any address without transferring tokens. This lets passive holders participate in governance through trusted community delegates.</p>
+        </div></div>
+      </div>
+
+      <!-- DEV -->
+      <div class="accordion-item" data-category="dev">
+        <button class="accordion-trigger" aria-expanded="false">
+          How do I integrate NOVA into my dApp?
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-panel"><div class="accordion-panel-inner">
+          <p>Start with the <a href="documentation/installation.html" style="color:var(--c-secondary);">Installation guide</a>. The TypeScript/JavaScript SDK wraps all router interactions in a few lines of code. A WebSocket API is also available for real-time transfer status subscriptions. Integration grants are available from the DAO treasury for qualifying projects.</p>
+        </div></div>
+      </div>
+
+      <div class="accordion-item" data-category="dev">
+        <button class="accordion-trigger" aria-expanded="false">
+          Are the contracts open source?
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-panel"><div class="accordion-panel-inner">
+          <p>Yes — all NOVA Protocol contracts are published under the MIT licence on GitHub, fully verified on Etherscan and every other supported chain explorer. There are no closed-source components in the protocol stack.</p>
+        </div></div>
+      </div>
+
+    </div>
+
+    <p data-faq-empty style="display:none;text-align:center;color:var(--text-mist);padding:var(--sp-4);">No matching questions — try different keywords or <a href="contact.html" style="color:var(--c-secondary);">ask us directly</a>.</p>
+
+  </div>
+</section>
+
+<section class="tight" style="background:var(--bg-elevated);border-block:1px solid var(--border);">
+  <div class="container">
+    <div class="cta-banner" data-reveal="scale">
+      <div class="node-field"></div>
+      <div style="position:relative;z-index:1;">
+        <h2>Still have questions?</h2>
+        <p>The community team is online in Discord 16 hours a day — or send a message through the contact form.</p>
+        <div class="hero-cta"><a href="contact.html" class="btn btn-primary btn-lg">Get in touch</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a href="index.html" class="brand">
+          <img src="assets/images/logo/logo.svg" alt="NOVA Protocol logo">
+          NOVA
+        </a>
+        <p>Decentralized infrastructure for trading, staking and building across six chains — non-custodial, audited, community-owned.</p>
+        <div class="footer-socials">
+          <a href="#" class="icon-btn" aria-label="X / Twitter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l16 16M20 4 4 20"/></svg></a>
+          <a href="#" class="icon-btn" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></a>
+          <a href="#" class="icon-btn" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="3"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/></svg></a>
+          <a href="#" class="icon-btn" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-4 1.5-4-2-6-2m12 4v-3.5c0-1 .1-1.4-.5-2 2-.2 4-1 4-4.5a3.5 3.5 0 0 0-1-2.5 3.3 3.3 0 0 0-.1-2.5s-.9-.3-3 1a10 10 0 0 0-5 0c-2-1.3-3-1-3-1a3.3 3.3 0 0 0-.1 2.5A3.5 3.5 0 0 0 5 9.5c0 3.5 2 4.3 4 4.5-.6.6-.6 1.2-.5 2V19"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Company</h4><ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Resources</h4><ul>
+        <li><a href="whitepaper.html">Whitepaper</a></li>
+        <li><a href="tokenomics.html">Tokenomics</a></li>
+        <li><a href="roadmap.html">Roadmap</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="documentation/installation.html">Documentation</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Stay updated</h4>
+        <p style="font-size:.85rem;color:var(--text-mist);">Protocol notes, governance digests, no spam.</p>
+        <form class="footer-newsletter" data-newsletter-form>
+          <input type="email" placeholder="you@email.com" required aria-label="Email address">
+          <button type="submit" class="btn btn-primary btn-sm">Join</button>
+        </form>
+        <p data-newsletter-note style="font-size:.78rem;margin-top:.5rem;min-height:1em;"></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 NOVA Protocol. All rights reserved.</span>
+      <div class="legal-links"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Risk Disclosure</a></div>
+    </div>
+  </div>
+</footer>
+<button class="back-to-top" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script src="assets/js/main.js"></script>
+<script src="assets/js/faq.js"></script>
+</body>
+</html>

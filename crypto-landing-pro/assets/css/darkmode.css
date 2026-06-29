@@ -1,0 +1,40 @@
+/* ==========================================================================
+   darkmode.css — light-mode override
+   The template defaults to a dark interface (default for crypto/Web3
+   products). Toggling the sun/moon icon in the navbar adds
+   data-theme="light" to <html> (handled in main.js) and remaps the
+   surface/text variables below to the light "paper" palette.
+   ========================================================================== */
+
+[data-theme="light"]{
+  --bg: var(--c-paper);
+  --bg-elevated: var(--c-paper-2);
+  --bg-elevated-2: #EEF0F8;
+  --border: #E2E5F0;
+  --text: var(--c-ink);
+  --text-mist: var(--c-ink-mist);
+  --text-mist-dim: #8A90A6;
+
+  --shadow-card: 0 10px 30px -14px rgba(17,19,42,.18);
+}
+
+[data-theme="light"] .navbar{
+  background: rgba(246,247,251,.78);
+}
+
+[data-theme="light"] .node-field{
+  background-image:
+    radial-gradient(circle at 18% 30%, rgba(108,92,231,.10), transparent 38%),
+    radial-gradient(circle at 82% 18%, rgba(0,180,160,.09), transparent 40%),
+    radial-gradient(circle at 60% 80%, rgba(255,184,77,.08), transparent 42%);
+}
+
+[data-theme="light"] .logo-strip img{ filter: grayscale(1) contrast(.6); opacity: .65; }
+[data-theme="light"] .logo-strip img:hover{ opacity: 1; filter: grayscale(0); }
+
+[data-theme="light"] .btn-secondary{ border-color: var(--border); }
+
+[data-theme="light"] ::selection{ background: var(--c-primary); color: #fff; }
+
+/* Smooth the swap */
+html{ transition: background-color .25s ease; }
